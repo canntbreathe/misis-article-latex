@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "input_file": "predictions.jsonl",
+  "input_sha256": "1c895703b9c1ee76bf117313690ccacb915a1202b98b91f78dc61a3ae4afb9cf",
+  "record_count": 400,
+  "dataset_counts": {
+    "crohme2016": 200,
+    "crohme2019": 200
+  },
+  "sampling": {
+    "seed": 20261017,
+    "selection": "Sample by identifier within each test year, independently from model outputs.",
+    "archive_source": "https://github.com/Green-Wood/CoMER",
+    "archive_name": "data.zip",
+    "archive_sha256": "828104e0b18f8fa358a657597fbd13a6654643b9a92891082ab613148a8cee18",
+    "cohort_sha256": "908bf72905f1d350b1525048ce383ea4bdb9d607891ac7d26bebb876c23a2b69",
+    "reference_source": "LaTeX entries from data/{year}/caption.txt in the CoMER archive, with the identifier removed and whitespace joined."
+  },
+  "attribution": {
+    "crohme2016": {
+      "title": "ICFHR-CROHME-2016",
+      "creator": "Harold Mouchère and the CROHME organizers",
+      "source": "https://tc11.cvc.uab.es/datasets/ICFHR-CROHME-2016_1"
+    },
+    "crohme2019": {
+      "title": "ICDAR2019-CROHME-TDF",
+      "creator": "Harold Mouchère and the CROHME-TDF organizers",
+      "source": "https://tc101-demo.github.io/datasets/ICDAR2019-CROHME-TDF_1/"
+    },
+    "license_for_reference_annotations": "CC BY-NC-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+  },
+  "models": {
+    "CoMER": {
+      "author_repository": "https://github.com/Green-Wood/CoMER",
+      "original_run_sha256": "b43ceef782cbab7b3766c61d8e5d395496a965ffbc5c7197f919f5d751adb473",
+      "config_fingerprint": "0dcb2055e7ff6f79960615f40fd7c074e8bd28db6e50fd01519caee2a0ffe04a",
+      "manifest_sha256": "497af91cef102db303f00adcc2c7fbbca64fd56de7fc14d3dcd0abfa0a0e5fe0",
+      "code_sha256": "165e8988995ab9f56815a5b7a218e669c0c9d4cbd1f84525afce4c89810123fc",
+      "decoding_seed": 7,
+      "input_modality": "offline_raster_only",
+      "backend": {
+        "author_commit": "ee15cdbe02467fd29f386fd554b4bc2185110fcc",
+        "checkpoint_sha256": "c3433f2eb70fafa829c424c922c2305f70ee50eee305674d0e9141e5db992808",
+        "device": "cpu",
+        "precision": "float32",
+        "search": {
+          "beam_size": 10,
+          "max_len": 200,
+          "alpha": 1.0,
+          "early_stopping": false,
+          "temperature": 1.0
+        },
+        "torch": "2.14.1",
+        "torchvision": "0.29.1",
+        "lightning": "2.6.6",
+        "threads": 4
+      }
+    },
+    "PosFormer": {
+      "author_repository": "https://github.com/SJTU-DeepVisionLab/PosFormer",
+      "original_run_sha256": "9be4cf649f29a76c120537621377ef87969a093fe7b16d8c3e8157a7a8d93dce",
+      "config_fingerprint": "49846888d87a82c1fc134a9d941bd030670a3af25f365f3e3f04c4e14cef4902",
+      "manifest_sha256": "497af91cef102db303f00adcc2c7fbbca64fd56de7fc14d3dcd0abfa0a0e5fe0",
+      "code_sha256": "165e8988995ab9f56815a5b7a218e669c0c9d4cbd1f84525afce4c89810123fc",
+      "decoding_seed": 7,
+      "input_modality": "offline_raster_only",
+      "backend": {
+        "author_commit": "802019a0533639f3b0bf18d44e93be073945cac5",
+        "checkpoint_sha256": "943d3d28c7302a2153bfeba87958b2fb48718b55d39b6a8eed234a818360ab71",
+        "device": "cpu",
+        "precision": "float32",
+        "search": {
+          "beam_size": 10,
+          "max_len": 200,
+          "alpha": 1.0,
+          "early_stopping": false,
+          "temperature": 1.0
+        },
+        "torch": "2.14.1",
+        "torchvision": "0.29.1",
+        "lightning": "2.6.6",
+        "threads": 4
+      }
+    },
+    "Uni-MuMER": {
+      "author_repository": "https://github.com/BFlameSwift/Uni-MuMER",
+      "author_weights": "https://huggingface.co/phxember/Uni-MuMER-Qwen2.5-VL-3B",
+      "original_run_sha256": "d01ba4f2184f656b19bd6dd5cba09361aee2dc5f345383152243527cd406819e",
+      "config_fingerprint": "4dedf423f7dc1bab88f451457879e10ddf66135b19fc5d3a682db8df9ac383e9",
+      "manifest_sha256": "497af91cef102db303f00adcc2c7fbbca64fd56de7fc14d3dcd0abfa0a0e5fe0",
+      "code_sha256": "6f5f07f37557d002e97f6bfe2245a6dbfcedf2af10b29e36e1735e6c42ada737",
+      "decoding_seed": 7,
+      "input_modality": "offline_raster_only",
+      "backend": {
+        "device": "metal",
+        "backend": "mlx",
+        "resolved_revision": "a575e0ae12593c386ceb04ff6c53a0c36dec7fae41a6d20c0f4cad0b435acd62",
+        "processor_files_sha256": "5adeb6aa5208c92cd8daf2377bad92d9a0ccdcc22497c6236a4b152df4071398",
+        "processor_class": "Qwen2_5_VLProcessor",
+        "tokenizer_class": "Qwen2Tokenizer",
+        "mlx_version": "0.30.6",
+        "mlx_lm_version": "0.30.7",
+        "mlx_vlm_version": "0.3.12",
+        "transformers_version": "5.1.0",
+        "quantization": {
+          "group_size": 64,
+          "bits": 4,
+          "mode": "affine"
+        },
+        "min_pixels": 3136,
+        "max_pixels": 12845056,
+        "prefill_step_size": 0,
+        "cache_limit_mb": 256,
+        "eos_token_ids": [
+          151643,
+          151645
+        ],
+        "kv_cache_quantization": null,
+        "prompt": "I have an image of a handwritten mathematical expression. Please write out the expression of the formula in the image using LaTeX format.",
+        "system_prompt": "You are a helpful assistant.",
+        "temperature": 0.2,
+        "top_p": 0.8,
+        "top_k": 50,
+        "max_new_tokens": 2048,
+        "adaptation": "author_weights_4bit_MLX_native_processor_bounds_not_exact_BF16_vLLM_reproduction"
+      }
+    }
+  },
+  "scope": "Matched saved model outputs with reference transcriptions and status flags. Images, model weights, intermediate artifacts and runtime durations are omitted."
+}

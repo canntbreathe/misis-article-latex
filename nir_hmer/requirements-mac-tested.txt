@@ -1,0 +1,8 @@
+# Apple Silicon / Python 3.12.14; checked 2026-10-17.
+# Reuse the original exact environment and add author-model inference dependencies.
+-r ../nir_uq/requirements-mac-tested-lock.txt
+pytorch-lightning==2.6.6
+torchmetrics==1.9.0
+lightning-utilities==0.15.3
+einops==0.8.2
+editdistance==0.8.1

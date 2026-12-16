@@ -1,127 +1,94 @@
-# Шаблон научной статьи НИТУ «МИСиС» (LaTeX)
+# Влияние одиночных правок по согласию моделей на точность распознавания формул CROHME
 
-LaTeX-шаблон статьи для сборника НИТУ «МИСиС»: XeLaTeX, две колонки.  
-Репозиторий: [sadekovlar/misis-article-latex](https://github.com/sadekovlar/misis-article-latex)
+Исходник статьи для сборника НИТУ «МИСИС» находится в `article.tex`, рисунки — в `figures/`. Класс `misisarticle.cls` взят из шаблона Рината Садекова. Лицензия класса приведена в `LICENSE`. [Шаблон МИСИС](https://github.com/sadekovlar/misis-article-latex/tree/7b16e2c99fc8e0eab64be02f10fd2077c956dc6f)
 
-Шаблон воспроизводит оформление эталонной статьи. **Параметры вёрстки заданы в `misisarticle.cls`** — в `.tex`-файле остаётся текст и команды титула.
+## Полный эксперимент
 
-## Быстрый старт
+Код в `nir_hmer/` готовит выборку CROHME, запускает CoMER, PosFormer и Uni-MuMER, сопоставляет сохранённые ответы по идентификаторам изображений и рассчитывает результаты статьи. Для исходной конфигурации нужен Mac с Apple Silicon и доступом к Metal. Использовался Python 3.12.14. Версии библиотек зафиксированы в файлах зависимостей.
 
-1. Откройте `article.tex`.
-2. Компилятор: **XeLaTeX** (локально подойдёт и tectonic).
-3. Заполните коды, название, авторов, аннотацию и ключевые слова.
-
-### Overleaf
-
-В Overleaf загружайте не весь репозиторий, а архив без примера:
+В корне проекта создайте среду и установите зависимости.
 
 ```bash
-make dist
-# → dist/misis-article.zip
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r nir_hmer/requirements-mac-tested.txt
 ```
 
-1. New Project → Upload Project → `dist/misis-article.zip`.
-2. Menu → Compiler → **XeLaTeX**.
-3. Главный файл — `article.tex`. Заполните блоки и нажмите Recompile.
-
-### Локально
+Для нового прогона нужны авторские репозитории CoMER и PosFormer. В указанных ревизиях хранятся использованные веса, а в репозитории CoMER также лежит `data.zip` с растрами CROHME.
 
 ```bash
-# macOS: MacTeX, либо brew install tectonic
-make article
-# PDF: build/article.pdf
-
-# либо прямо:
-tectonic article.tex
-xelatex article.tex && xelatex article.tex
+mkdir -p third_party
+git clone https://github.com/Green-Wood/CoMER.git third_party/CoMER
+git -C third_party/CoMER checkout --detach ee15cdbe02467fd29f386fd554b4bc2185110fcc
+git clone https://github.com/SJTU-DeepVisionLab/PosFormer.git third_party/PosFormer
+git -C third_party/PosFormer checkout --detach 802019a0533639f3b0bf18d44e93be073945cac5
 ```
 
-Файл `misisarticle.cls` должен лежать рядом с вашим `.tex`.
-
-## Что заполнить в `article.tex`
-
-1. `\grnti{}`, `\asjc{}`, `\oecd{}` — коды, либо `{}`, если код не нужен.
-2. `\title{}` — название.
-3. `\misisauthor{ФИО}{кафедра}{город, страна}{email}` — на каждого автора. Первый попадает в левую колонку, остальные — в правую.
-4. `\abstract{}` или `\setabstract{}`, `\keywords{}` или `\setkeywords{}`. Пары команд эквивалентны.
-5. Разделы `\section{}`, `\subsection{}`, рисунки, таблицы и список `\begin{thebibliography}`.
-
-Список литературы набирается вручную в `thebibliography`. Класс оформляет этот список сам.
-
-### Минимальный пример
-
-```latex
-\documentclass{misisarticle}
-
-\grnti{47.01.07, 47.01.09}
-\asjc{1707, 2207}
-\oecd{1020, 1070}
-
-\title{Название статьи}
-
-\misisauthor{И.~О.~Иванов}{кафедра ... НИТУ «МИСиС»}{Москва, Россия}{student@edu.misis.ru}
-\misisauthor{П.~П.~Петров}{кафедра ... НИТУ «МИСиС»}{Москва, Россия}{student2@edu.misis.ru}
-
-\setabstract{Текст аннотации...}
-\setkeywords{ключевое слово 1, ключевое слово 2}
-
-\begin{document}
-\maketitle
-
-\section{Введение}
-Текст раздела...
-\end{document}
-```
-
-## Файлы
-
-| Файл | Назначение |
-|------|------------|
-| `article.tex` | Пустой шаблон |
-| `misisarticle.cls` | Класс оформления |
-| `example/` | Эталонная статья для проверки класса, в zip для Overleaf не входит |
-| `Makefile` | `make article`, `make example`, `make dist` |
-
-## Оформление
-
-| Элемент | Параметры |
-|---------|-----------|
-| Формат | A4, **две колонки** (IEEE-style) |
-| Поля | верх 1,9 см; низ 2,54 см; лево/право 1,57 см; зазор колонок 0,635 см |
-| Шрифт | Times New Roman, **10 pt** (в двухколоночном режиме). Если шрифта нет, класс берёт TeX Gyre Termes |
-| Переносы слов | **отключены** по всему документу |
-| Абзацный отступ | 0,51 см |
-| Классификация | `ГРНТИ …`, `ASJC …`, `OECD …` — подпись и коды **в одной строке** |
-| Название | 24 pt, по центру, на всю ширину; после него — строка отступа |
-| Авторы | 11 pt; невидимая таблица: **1-й слева, 2-й справа**, между колонками пустой зазор; внутри каждой ячейки текст **по центру** |
-| Аннотация | **Аннотация —** текст (метка и текст **жирным**, в колонках) |
-| Ключевые слова | **Ключевые слова —** текст (жирным) |
-| Раздел | **I. ВВЕДЕНИЕ** — римские цифры, small caps, по центру |
-| Подраздел | *A. LISA* — буквы A, B, C…, курсив |
-| Подписи рисунков | «Рис. N.», мелкий шрифт |
-| Подписи таблиц | «Таблица I.» (римские цифры) |
-| Литература | заголовок **ЛИТЕРАТУРА** по центру; `[N]` и текст на одной строке, мелкий шрифт |
-
-## Пример
-
-Каталог `example/` — полная статья, по которой сверяется класс. Это не заготовка для новой работы.
+Для Uni-MuMER скачайте исходные веса и выполните однократную конвертацию в 4-битный формат MLX. Этот шаг можно пропустить, если в указанном каталоге уже есть готовая MLX-модель из исходного прогона. [Веса Uni-MuMER](https://huggingface.co/phxember/Uni-MuMER-Qwen2.5-VL-3B)
 
 ```bash
-make example
-# готовый PDF для просмотра: example/build/example.pdf
+unimumer_snapshot=$(python - <<'PY'
+from huggingface_hub import snapshot_download
+
+print(snapshot_download(
+    "phxember/Uni-MuMER-Qwen2.5-VL-3B",
+    revision="49f7579e9dd77d3a1cfd18af655b526fe7519e24",
+    cache_dir="models/nir-hmer",
+    allow_patterns=["*.json", "*.safetensors", "*.model", "*.txt", "*.jinja", "*.tiktoken"],
+))
+PY
+)
+python -m nir_hmer.convert_unimumer --source "$unimumer_snapshot" \
+  --output-dir models/nir-hmer/Uni-MuMER-Qwen2.5-VL-3B-MLX-4bit-v2
 ```
 
-Рядом с `example.tex` лежит ссылка `misisarticle.cls` на класс в корне, поэтому команда `\documentclass` такая же, как в шаблоне. PDF шаблона и примера можно скачать из артефактов [GitHub Actions](https://github.com/sadekovlar/misis-article-latex/actions): `article.pdf` и `example.pdf`.
+Запустите эксперимент из Терминала macOS.
 
-## Чек-лист перед сдачей
+```bash
+python -m nir_hmer.full_experiment --output-dir runs/article_fresh
+```
 
-- [ ] Компилятор: **XeLaTeX** (или tectonic)
-- [ ] Файл `misisarticle.cls` рядом с вашим `.tex`
-- [ ] Заполнены коды, аннотация и ключевые слова
-- [ ] Рисунки с подписями «Рис. N.»
-- [ ] Таблицы с подписями «Таблица …»
-- [ ] PDF собирается без ошибок
+Команда проверяет архив и веса по контрольным суммам. Затем она восстанавливает те же 200 изображений каждого года и сверяет их с выборкой статьи. CoMER и PosFormer запускаются на CPU с четырьмя потоками, Uni-MuMER работает через Metal. Журналы по моделям сохраняются в `runs/article_fresh/predictions/`, итоговые метрики и результаты трёх правил правки — в `runs/article_fresh/article_results.json`.
 
-## Лицензия
+- `--assets-dir PATH` указывает на уже подготовленный каталог, содержащий `third_party/` и `models/`.
+- `--prepare-only` останавливает прогон после проверки выборки. Для продолжения используется та же папка с флагом `--resume`.
+- `--resume` продолжает прерванный прогон при совпадении конфигурации и уже записанных ответов.
 
-Класс `misisarticle.cls` распространяется под [LPPL 1.3c](https://www.latex-project.org/lppl/). Текст лицензии — в файле `LICENSE`.
+Готовые журналы можно оценить отдельно. В указанной папке должны лежать журналы `comer.jsonl`, `posformer.jsonl`, `unimumer.jsonl` и их метаданные и маркеры завершения.
+
+```bash
+python -m nir_hmer.article_results --run-dir runs/article_fresh/predictions
+```
+
+## Пересчёт по сохранённым ответам
+
+Из корня репозитория запустите:
+
+```bash
+python3 reproduce.py
+```
+
+Скрипт на Python пересчитывает точность моделей, различия с эталоном и результаты трёх правил согласия на 400 записях. Он проверяет контрольную сумму входного файла и по каждому изображению заново выбирает ответ по правилам из статьи. Для основного пересчёта достаточно стандартной библиотеки Python. Точность до правки составляет 305 из 400, после одиночной замены — 300 из 400. Среди 43 ошибок с правильной альтернативой исправлены 9.
+
+Флаг `--json` выводит числовые результаты по моделям, годам и вариантам правила. Для воспроизведения 95%-ных парных интервалов нужен NumPy:
+
+```bash
+python3 -m pip install numpy
+python3 reproduce.py --bootstrap --json
+```
+
+Бутстреп использует 2000 повторов с начальным значением 7. Выборка формируется внутри каждого года с общими индексами для всех трёх моделей.
+
+## Исходные данные эксперимента
+
+В `data/predictions.jsonl` находятся сохранённые ответы CoMER, PosFormer и Uni-MuMER на 200 изображениях CROHME 2016 и 200 изображениях CROHME 2019. Строка файла содержит идентификатор формулы, контрольную сумму входного изображения, эталонную транскрипцию и три ответа со статусами. Настройки моделей, ссылки на их исходный код, происхождение выборки и контрольные суммы записаны в `data/provenance.json`. Скрипт воспроизводит расчёты по этим сохранённым выходам. Для нового распознавания нужны исходные растры и модели.
+
+В `data/glyph_regions.csv` приведена дополнительная разметка областей знаков для 25 формул с принятой одиночной правкой. Схема координат и статусы записей описаны в документации к данным. [Разметка и описание полей](data/README.md)
+
+Растры и эталонные транскрипции взяты из архива CoMER. Примеры на первом рисунке используют три изображения из этого архива. Разметка и исходные изображения CROHME распространяются на условиях CC BY-NC-SA 3.0. [CROHME 2016](https://tc11.cvc.uab.es/datasets/ICFHR-CROHME-2016_1) · [CROHME 2019](https://tc101-demo.github.io/datasets/ICDAR2019-CROHME-TDF_1/) · [Архив CoMER](https://github.com/Green-Wood/CoMER/blob/master/data.zip) · [Лицензия данных](https://creativecommons.org/licenses/by-nc-sa/3.0/)
+
+## Сборка PDF
+
+Для локальной сборки выполните `make article`. Нужен Tectonic. Готовый файл появится в `build/article.pdf`. В Overleaf установите `article.tex` как главный файл проекта и выберите XeLaTeX.
+
+Для сборки в GitHub Actions разместите содержимое проекта в корне форка шаблона. После отправки коммита действие `Build` соберёт `article.tex` и приложит `article.pdf` к запуску. [Репозиторий статьи](https://github.com/canntbreathe/misis-article-latex)

@@ -12,10 +12,17 @@
 *.fdb_latexmk
 *.xdv
 *.pdf
+!/figures/*.pdf
 
 /build/
 example/build/*
 dist/
+/.venv/
+/models/
+/runs/
+/third_party/
+/tmp/
+__pycache__/
 
 # OS / editor
 .DS_Store
